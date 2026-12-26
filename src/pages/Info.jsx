@@ -2,6 +2,33 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageTop from '../components/PageTop';
 import { companyLinks, faqs, industries } from '../data/siteData';
+import { privacyPolicyText } from '../data/privacyPolicy';
+import { termsConditionsText } from '../data/termsConditions';
+
+function LegalTextContent({ text }) {
+  return text.split('\n').map((line, index) => {
+    if (!line.trim()) return null;
+
+    if (line.startsWith('- ')) {
+      return (
+        <p className="privacy-policy-bullet" key={`${line}-${index}`}>
+          <span aria-hidden="true">•</span>
+          {line.slice(2)}
+        </p>
+      );
+    }
+
+    if (/^\d+(?:\.\d+)?\.\s/.test(line) || line === 'Important Privacy Responsibility') {
+      return <h2 key={`${line}-${index}`}>{line}</h2>;
+    }
+
+    if (line === 'Privacy Policy' || line === 'Terms & Conditions') {
+      return <h1 key={`${line}-${index}`}>{line}</h1>;
+    }
+
+    return <p key={`${line}-${index}`}>{line}</p>;
+  });
+}
 
 export function HowItWorks() {
   return (
@@ -70,8 +97,15 @@ export function FAQ() {
 export function Legal({ privacy = false }) {
   return (
     <>
-      <PageTop image="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1800&q=90" eyebrow="LEGAL" title={privacy ? 'Privacy policy' : 'Terms & conditions'} description="Template legal content for Vahanex. Review with qualified counsel before launch." />
-      <section className="section"><div className="shell legal"><h2>1. Website use</h2><p>Use this website lawfully and do not interfere with its operation.</p><h2>2. Tracking information</h2><p>Capabilities and availability depend on the configured devices, region and service plan.</p><h2>3. Data and privacy</h2><p>Production deployments should explain collection, storage, use and retention of personal and operational data.</p></div></section>
+      <section className="section legal-section">
+        <div className="shell legal">
+          {privacy ? (
+            <div className="privacy-policy-text"><LegalTextContent text={privacyPolicyText} /></div>
+          ) : (
+            <div className="privacy-policy-text"><LegalTextContent text={termsConditionsText} /></div>
+          )}
+        </div>
+      </section>
     </>
   );
 }

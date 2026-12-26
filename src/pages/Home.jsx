@@ -17,7 +17,8 @@ import {
   Truck,
   Utensils,
   Users,
-  Video
+  Video,
+  X
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { companyLinks, faqs, industries, partners, solutions } from '../data/siteData';
@@ -39,6 +40,7 @@ export default function Home() {
   const [activeFaq, setActiveFaq] = useState(0);
   const [aiQuestion, setAiQuestion] = useState('');
   const [aiAnswer, setAiAnswer] = useState('');
+  const [showHeroMedia, setShowHeroMedia] = useState(true);
 
   function askAI(event) {
     event.preventDefault();
@@ -63,8 +65,14 @@ export default function Home() {
   }
 
   return (
-    <>
+    <div className="home-page">
       <section className="home-hero">
+        <img
+          className="hero-background-video"
+          src="/gps-tracking-home.png"
+          alt=""
+          aria-hidden="true"
+        />
         <div className="shell hero-grid">
           <motion.div initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }}>
             <span className="hero-pill"><Radar /> One platform. Complete control.</span>
@@ -75,12 +83,22 @@ export default function Home() {
               <a className="btn outline" href="#how-it-works">How it works</a>
             </div>
           </motion.div>
-          <motion.div className="hero-media" initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }}>
-            <video autoPlay muted loop playsInline poster="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=1200&q=90">
-              <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-city-traffic-at-night-11-large.mp4" type="video/mp4" />
-            </video>
-            <div className="live-card"><span><MapPinned /></span><div><b>Live operations</b><small>Every asset, in one view</small></div><em>LIVE</em></div>
-          </motion.div>
+          {showHeroMedia && (
+            <motion.div className="hero-media" initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }}>
+              <button
+                type="button"
+                className="hero-media-remove"
+                aria-label="Remove video card"
+                onClick={() => setShowHeroMedia(false)}
+              >
+                <X />
+              </button>
+              <video autoPlay muted loop playsInline>
+                <source src="/[2026]🔥Best GPS Tracker Tags🔥Best GPS Trackers For Vehicles🔥Best GPS Tracker for Kids & Pets (online-video-cutter.com).mp4" type="video/mp4" />
+              </video>
+              <div className="live-card"><em>LIVE</em></div>
+            </motion.div>
+          )}
         </div>
       </section>
 
@@ -90,7 +108,7 @@ export default function Home() {
           <div className="partner-marquee">
             <div className="partner-track">
               {[...partners, ...partners].map((partner, index) => (
-                <span className="partner-logo" key={`${partner.name}-${index}`}>
+                <span className="partner-logo" key={`${partner.name}-${index}`} tabIndex={0}>
                   <img src={partner.image} alt={partner.name} />
                 </span>
               ))}
@@ -103,13 +121,47 @@ export default function Home() {
         <div className="shell">
           <SectionHead eyebrow="HOW IT WORKS" title="One platform. Endless possibilities." description="Connect assets, processes and people to create a unified operational view." />
           <div className="audience-grid">
-            <article>
+            <article tabIndex={0}>
               <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1000&q=85" alt="Fleet operations" />
               <div><span><Truck /></span><h3>Engineered for enterprises</h3><p>Track fleets, optimize deliveries and streamline complex operations.</p></div>
             </article>
-            <article>
+            <article tabIndex={0}>
               <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85" alt="Personal vehicle" />
               <div><span><ShieldCheck /></span><h3>Designed for individuals</h3><p>Keep vehicles, loved ones and personal assets connected and visible.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section light service-model-section">
+        <div className="shell">
+          <SectionHead
+            eyebrow="PRODUCT + SOFTWARE"
+            title="GPS products powered by SaaS and PaaS."
+            description="Choose a ready-to-use software service or build on our connected platform for complete tracking control."
+          />
+          <div className="service-model-grid">
+            <article tabIndex={0}>
+              <span><Bot /></span>
+              <small>SOFTWARE AS A SERVICE</small>
+              <h3>SaaS for fast deployment</h3>
+              <p>Use Vahanex applications for live tracking, alerts, reports, fleet visibility and account management without managing infrastructure.</p>
+              <ul>
+                <li>Ready-to-use tracking dashboard</li>
+                <li>Live location, alerts and reports</li>
+                <li>Mobile and web access</li>
+              </ul>
+            </article>
+            <article tabIndex={0}>
+              <span><Building2 /></span>
+              <small>PLATFORM AS A SERVICE</small>
+              <h3>PaaS for custom solutions</h3>
+              <p>Build connected products and integrations on Vahanex infrastructure with device, location, data and platform capabilities.</p>
+              <ul>
+                <li>GPS device and data connectivity</li>
+                <li>Custom workflows and integrations</li>
+                <li>Scalable connected operations</li>
+              </ul>
             </article>
           </div>
         </div>
@@ -125,7 +177,7 @@ export default function Home() {
               ['Cost optimization', 'Reduce idle time, find shorter routes and spot unusual fuel activity.', Route],
               ['Simple reporting', 'Turn trips, fuel, drivers and costs into clear operational reports.', Check]
             ].map(([title, text, Icon]) => (
-              <article key={title}><span><Icon /></span><h3>{title}</h3><p>{text}</p></article>
+              <article key={title} tabIndex={0}><span><Icon /></span><h3>{title}</h3><p>{text}</p></article>
             ))}
           </div>
         </div>
@@ -152,7 +204,7 @@ export default function Home() {
             {[solutions[6], solutions[0], solutions[4], solutions[8], solutions[9], solutions[12]].map(item => {
               const Icon = icons[item.icon];
               return (
-                <article key={item.id}>
+                <article key={item.id} tabIndex={0}>
                   <span><Icon /></span>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
@@ -171,7 +223,7 @@ export default function Home() {
             {industries.slice(0, 6).map(([title, description, iconName]) => {
               const Icon = industryIcons[iconName];
               return (
-                <article key={title}>
+                <article key={title} tabIndex={0}>
                   <span><Icon /></span>
                   <div><h3>{title}</h3><p>{description}</p></div>
                 </article>
@@ -205,7 +257,7 @@ export default function Home() {
           </div>
           <div className="faq-list">
             {faqs.slice(0, 4).map((item, index) => (
-              <article className="faq-item" key={item.question}>
+              <article className="faq-item" key={item.question} tabIndex={0}>
                 <button onClick={() => setActiveFaq(activeFaq === index ? -1 : index)}>
                   {item.question}<span>{activeFaq === index ? '−' : '+'}</span>
                 </button>
@@ -223,6 +275,6 @@ export default function Home() {
           <Link className="btn white" to="/contact">Book a demo <ArrowRight /></Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }
