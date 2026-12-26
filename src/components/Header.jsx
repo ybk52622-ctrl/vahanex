@@ -12,6 +12,22 @@ const links = [
   ['Contact', '/contact']
 ];
 
+const mobileSolutionTitles = {
+  'real-time-tracking': 'Fleet Management',
+  'yard-parking': 'Yard & Parking',
+  'battery-management': 'Battery Management',
+  'highway-om': 'Highway O&M',
+  'last-mile': 'Last Mile'
+};
+
+const mobileIndustryTitles = {
+  'Transportation & Logistics': 'Transport & Logistics',
+  'Emergency Services': 'Emergency',
+  'Food & Beverages': 'Food & Beverage',
+  'Pharmaceutical': 'Pharma',
+  'E-commerce & Retail': 'E-commerce'
+};
+
 export function Logo() {
   return (
     <Link to="/" className="site-logo" aria-label="Vahanex home">
@@ -33,7 +49,7 @@ export default function Header() {
 
   useEffect(() => {
     function closeDropdown(event) {
-      if (!event.target.closest('.nav-dropdown')) {
+      if (!event.target.closest('.nav-dropdown, .mobile-nav-dropdown')) {
         setActiveDropdown('');
       }
     }
@@ -89,8 +105,30 @@ export default function Header() {
             {links.map(([label, path]) => (
               <Link key={path} to={path}>{label}</Link>
             ))}
-            <Link to="/solutions">Solutions</Link>
-            <Link to="/industries">Industries</Link>
+            <div className={`mobile-nav-dropdown ${activeDropdown === 'solutions' ? 'open' : ''}`}>
+              <button type="button" aria-expanded={activeDropdown === 'solutions'} onClick={event => toggleDropdown(event, 'solutions')}>
+                Solutions <ChevronDown />
+              </button>
+              <div className="mobile-dropdown-panel">
+                {solutions.map(item => (
+                  <Link key={item.id} to="/solutions">
+                    <b>{mobileSolutionTitles[item.id] || item.title}</b>
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <div className={`mobile-nav-dropdown ${activeDropdown === 'industries' ? 'open' : ''}`}>
+              <button type="button" aria-expanded={activeDropdown === 'industries'} onClick={event => toggleDropdown(event, 'industries')}>
+                Industries <ChevronDown />
+              </button>
+              <div className="mobile-dropdown-panel">
+                {industries.map(([title]) => (
+                  <Link key={title} to="/industries">
+                    <b>{mobileIndustryTitles[title] || title}</b>
+                  </Link>
+                ))}
+              </div>
+            </div>
             <Link to="/login">Admin login</Link>
           </motion.nav>
         )}

@@ -18,8 +18,9 @@ function LegalTextContent({ text }) {
       );
     }
 
-    if (/^\d+(?:\.\d+)?\.\s/.test(line) || line === 'Important Privacy Responsibility') {
-      return <h2 key={`${line}-${index}`}>{line}</h2>;
+    if (/^\d+\.\s/.test(line) || /^\d+\.\d+\s/.test(line) || line === 'Important Privacy Responsibility') {
+      const isSubheading = /^\d+\.\d+\s/.test(line);
+      return <h2 className={isSubheading ? 'legal-subheading' : undefined} key={`${line}-${index}`}>{line}</h2>;
     }
 
     if (line === 'Privacy Policy' || line === 'Terms & Conditions') {
