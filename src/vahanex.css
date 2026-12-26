@@ -195,7 +195,7 @@ body { background: #fff; }
 .privacy-policy-text { color: var(--muted); line-height: 1.65; overflow-wrap: anywhere; }
 .privacy-policy-text h1 { color: var(--ink); font: 800 34px/1.2 Manrope; margin: 0 0 18px; }
 .privacy-policy-text h2 { margin: 24px 0 8px; }
-.privacy-policy-text p { margin: 0 0 10px; }
+.privacy-policy-text p { margin: 0 0 10px; text-align: justify; }
 .privacy-policy-bullet { display: flex; gap: 9px; padding: 7px 12px; border-left: 3px solid #2563eb; border-radius: 5px; background: #eff6ff; color: #334155 !important; }
 .privacy-policy-bullet span { color: #2563eb; font-weight: 800; }
 .industry-grid, .company-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
